@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hadith Poster</title>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #f8f5f0, #e6e0d3);
+    font-family: 'Playfair Display', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .poster {
+    position: relative;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffef9 60%, #f3ede3 100%);
+    border: 8px solid #c2a878;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    padding: 50px;
+  }
+
+  .poster::before {
+    content: "";
+    position: absolute;
+    inset: 20px;
+    border: 2px dashed #d8c3a5;
+    border-radius: 50%;
+  }
+
+  h2 {
+    position: relative;
+    font-size: 20px;
+    color: #3c3c3c;
+    line-height: 1.6;
+    z-index: 2;
+    margin: 0;
+    padding: 0 20px;
+  }
+
+  @media (max-width: 650px) {
+    .poster {
+      width: 90vw;
+      height: 90vw;
+      padding: 30px;
+    }
+    h2 {
+      font-size: 18px;
+    }
+  }
+</style>
+</head>
+
+<body>
+  <div id="capture" class="poster">
+    <h2 id="hadithText">Loading Hadith...</h2>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script>
+    // Get Hadith text from URL parameter
+    const params = new URLSearchParams(window.location.search);
+    const hadith = params.get('text') || 'No Hadith text found.';
+    document.getElementById('hadithText').textContent = hadith;
+
+    // Auto-generate image
+    window.onload = () => {
+      html2canvas(document.getElementById("capture"), { scale: 2 }).then(canvas => {
+        document.body.innerHTML = "";
+        document.body.style.background = "#fff";
+        document.body.appendChild(canvas);
+      });
+    };
+  </script>
+</body>
+</html>
